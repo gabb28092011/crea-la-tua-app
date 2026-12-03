@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida: crea il vostro sito privato</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#fbf1ec;--card:#fffaf7;--ink:#4a1f2c;--mut:#8a6670;--ac:#a63d5a;--soft:#f0cdd3;--line:#ecd5d5;--on:#fff;--ok:#2f7a55;--okbg:#e5f3ea;--warn:#8a4b00;--warnbg:#fff0d6;--bad:#a8362f;--badbg:#fbe4e1;--code:#3a1722;--codeink:#f9e6ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1116;--card:#2a1a21;--ink:#f6e5e8;--mut:#c9a3ac;--ac:#e58aa2;--soft:#4a2b36;--line:#3d2630;--on:#2a1019;--ok:#7fd1a1;--okbg:#1d3a2b;--warn:#f0c27a;--warnbg:#3b2d14;--bad:#f0968f;--badbg:#42201d;--code:#150a0e;--codeink:#f9e6ea;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;color:var(--ac);line-height:1.15;margin:0}
+h1{font-size:clamp(36px,9vw,52px);margin-bottom:10px}
+h2{font-size:clamp(28px,6.5vw,36px);margin:46px 0 14px}
+h3{font-size:clamp(23px,5.5vw,28px)}
+h4{margin:0 0 6px;font-size:15px;letter-spacing:.02em}
+p{margin:0 0 12px}
+code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);color:var(--ink);padding:1px 6px;border-radius:6px;word-break:break-word}
+a{color:var(--ac)}
+.hero{padding:18px 0 6px}
+.lead{color:var(--mut);font-size:19px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.fact b{display:block;color:var(--ac);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.prep{list-style:none;margin:0;padding:0;counter-reset:p}
+.prep li{counter-increment:p;display:flex;flex-direction:column;gap:2px;padding:12px 0 12px 44px;position:relative;border-top:1px solid var(--line)}
+.prep li:first-child{border-top:0}
+.prep li::before{content:counter(p);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-weight:800}
+.prep span{color:var(--mut)}
+/* progress */
+.pbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 16px calc(8px)}
+.pbar-in{max-width:720px;margin:0 auto}
+.pbar-t{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.track{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .35s}
+.dots{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.dot{flex:0 0 auto;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:14px;border:1px solid var(--line);color:var(--mut);background:var(--card)}
+.dot.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px 18px;margin:18px 0}
+.step.finished{border-color:var(--ok)}
+.step-h{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.num{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font:800 20px Nunito,sans-serif}
+.time{font-size:13px;color:var(--mut);font-weight:700}
+.goal{background:var(--soft);border-radius:14px;padding:10px 12px}
+.acts{margin:14px 0;padding-left:0;list-style:none;counter-reset:a}
+.acts li{counter-increment:a;position:relative;padding:8px 0 8px 36px;border-bottom:1px dashed var(--line)}
+.acts li:last-child{border-bottom:0}
+.acts li::before{content:counter(a);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-size:12px;font-weight:800}
+.box{border-radius:16px;padding:12px 14px;margin:12px 0}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.see{background:var(--okbg)}.see h4{color:var(--ok)}
+.fail{background:var(--badbg)}
+.fail summary{cursor:pointer;font-weight:800;color:var(--bad);font-size:15px;min-height:28px}
+.fail ul{margin-top:8px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:10px 12px;margin:12px 0}
+.warn code{color:var(--ink)}
+.new{color:var(--mut);border-left:4px solid var(--soft);padding-left:12px;margin:12px 0}
+.done{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);cursor:pointer;font-weight:800;min-height:52px}
+.done input{width:24px;height:24px;accent-color:var(--ac)}
+.done:has(input:checked){border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.btnlink{display:inline-block;margin:4px 6px 4px 0;padding:10px 16px;min-height:44px;border-radius:14px;background:var(--ac);color:var(--on);font-weight:800;text-decoration:none}
+.btnlink:focus-visible,.btnlink:hover{filter:brightness(1.1)}
+/* code */
+.code{margin:12px 0;border-radius:16px;overflow:hidden;background:var(--code);color:var(--codeink)}
+.code-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px 6px 14px;font-size:12px;font-weight:700;opacity:.9;background:rgba(255,255,255,.07)}
+.copy{border:0;border-radius:10px;padding:8px 14px;min-height:36px;background:var(--ac);color:var(--on);font:800 14px Nunito,sans-serif;cursor:pointer}
+.copy.ok{background:var(--ok);color:#fff}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+/* problems */
+.prob{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:8px 0}
+.prob summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+.prob p{color:var(--ink)}
+.sec p,.sec li{color:var(--ink)}
+.sec ul{padding-left:20px}
+.tiny{font-size:14px;color:var(--mut)}
+.quote{border-left:4px solid var(--ac);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{margin-top:50px;text-align:center;color:var(--mut);font-size:14px}
+@media(min-width:600px){main{padding:30px 22px 100px}.step{padding:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="pbar" role="region" aria-label="Avanzamento">
+ <div class="pbar-in">
+  <div class="pbar-t"><span id="ptext">0 di 9 passi fatti</span><span id="ppct">0%</span></div>
+  <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+  <div class="dots"><a href="#p1" class="dot" data-dot="1" aria-label="Vai al passo 1">1</a><a href="#p2" class="dot" data-dot="2" aria-label="Vai al passo 2">2</a><a href="#p3" class="dot" data-dot="3" aria-label="Vai al passo 3">3</a><a href="#p4" class="dot" data-dot="4" aria-label="Vai al passo 4">4</a><a href="#p5" class="dot" data-dot="5" aria-label="Vai al passo 5">5</a><a href="#p6" class="dot" data-dot="6" aria-label="Vai al passo 6">6</a><a href="#p7" class="dot" data-dot="7" aria-label="Vai al passo 7">7</a><a href="#p8" class="dot" data-dot="8" aria-label="Vai al passo 8">8</a><a href="#p9" class="dot" data-dot="9" aria-label="Vai al passo 9">9</a></div>
+ </div>
+</div>
+<main>
+<header class="hero">
+ <h1>Crea il vostro sito privato</h1>
+ <p class="lead">Una guida passo passo, pensata per chi non ha mai programmato.</p>
+</header>
+
+<section class="card" id="apertura">
+ <h3 style="margin-bottom:8px">Cosa ottieni alla fine</h3>
+ <p>Un sito tutto vostro, con le foto, le lettere, il contatore «Il nostro tempo» e i «Motivi» per cui ti ama.</p>
+ <p>Un tasto «Ho bisogno di aiuto» con un esercizio di respirazione e un pulsante per scriverti su WhatsApp.</p>
+ <p>Una pagina per lui, installata come app, che lo avvisa con una notifica quando lei ha bisogno.</p>
+ <div class="facts">
+  <div class="fact"><b>Tempo</b>Circa 1 ora e mezza, anche a pause.</div>
+  <div class="fact"><b>Costo</b>Zero: tutto gratuito.</div>
+  <div class="fact"><b>Ti serve</b>Un computer, un telefono a testa e un’email.</div>
+ </div>
+</section>
+
+<h2 id="prima">Prima di iniziare</h2>
+<section class="card sec">
+ <p>Prepara questi dati. Li scriverai <b>una volta sola</b> nel generatore (passo 3). Il generatore li mette da solo in tutti i file: non dovrai modificare niente a mano.</p>
+ <ol class="prep"><li><b>Nome di lei</b><span>Come si chiama la tua fidanzata (o il tuo fidanzato). Compare nel sito e nelle notifiche.</span></li><li><b>Nome di lui</b><span>Il tuo nome. Compare nel sito di lei quando vi parlate.</span></li><li><b>La tua email</b><span>Serve solo come contatto per le notifiche. Nessuno la vede.</span></li><li><b>Data dell’anniversario</b><span>La data da cui state insieme. Il sito calcola mesi, giorni e prossimo anniversario.</span></li><li><b>Numero WhatsApp</b><span>Con il prefisso internazionale, ad esempio <code>+39 333 123 4567</code>. Appare nel pulsante «Scrivimi su WhatsApp» del tasto aiuto.</span></li><li><b>I «Motivi» (facoltativo)</b><span>Una frase per riga, ad esempio «Ti amo perché…». Se non li scrivi, il generatore ne mette tre di esempio.</span></li></ol>
+ <p class="tiny" style="margin-top:12px">Questa guida non ti chiede nessun dato, non salva niente e non usa la memoria del browser. Le caselle «fatto» servono solo mentre la pagina è aperta: se la ricarichi, si azzerano.</p>
+</section>
+
+<h2 id="passi">I passi</h2>
+<section class="step" id="p1" data-step="1">
+<header class="step-h"><span class="num">1</span><div><h3>Crea l’account GitHub</h3><span class="time">⏱ circa 5 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Avere un posto online dove pubblicare il sito.</p>
+<p class="new"><b>Parola nuova:</b> <i>GitHub</i> è un sito che conserva i file dei programmatori. A noi serve perché può mostrare il tuo sito a chiunque abbia l’indirizzo, gratis.</p>
+<ol class="acts"><li>Apri <b>github.com</b> dal computer.</li><li>Clicca «Sign up».</li><li>Scrivi la tua email, scegli una password e un nome utente.</li><li>Scegli un nome utente <b>tutto in minuscolo</b> e senza spazi. Diventerà l’indirizzo del sito: <code>NOMEUTENTE.github.io</code>.</li><li>Risolvi la verifica che ti viene chiesta e clicca il pulsante per creare l’account.</li><li>Apri la tua email, trova il messaggio di GitHub e inserisci il codice di verifica.</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Ti trovi sulla pagina iniziale di GitHub, già dentro il tuo account.</li><li>In alto a destra c’è il tuo nome utente (o la tua immagine). Scrivilo da qualche parte: ti servirà al passo 6.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>Non arriva l’email.</b> Guarda nella cartella Spam. Se non c’è, torna alla pagina di GitHub e chiedi di inviarla di nuovo.</li><li><b>Il nome utente è già preso.</b> Aggiungi un numero o un’altra parola. Il sito avrà quel nome.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="1"> <span>Passo 1 fatto</span></label>
+</section>
+<section class="step" id="p2" data-step="2">
+<header class="step-h"><span class="num">2</span><div><h3>Crea l’account Supabase e il progetto</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Avere il «cassetto privato» dove stanno foto e lettere, e copiare i due dati che servono al generatore.</p>
+<div class="warn"><b>Attenzione.</b> La chiave «secret» (o «service_role») dà accesso a tutto. <b>Non incollarla mai nel generatore e non caricarla mai su GitHub.</b> Nel generatore va solo quella pubblica.</div><p class="new"><b>Parole nuove:</b> <i>Supabase</i> è il servizio che conserva foto e lettere in un archivio privato (un «database»). La <i>chiave API</i> è come una tessera: la chiave pubblica apre solo le porte che noi lasciamo aperte.</p>
+<ol class="acts"><li>Apri <b>supabase.com</b> e clicca il pulsante per registrarti (cerca «Sign in» o «Start your project»).</li><li>Scegli «Continue with GitHub» e conferma: è il modo più semplice, usa l’account del passo 1.</li><li>Clicca «New project» (se non lo vedi, cerca il pulsante per creare un nuovo progetto).</li><li>Scrivi un nome qualsiasi, ad esempio <code>il-nostro-sito</code>.</li><li>Scegli una password per il database e <b>salvala in un posto sicuro</b>. Non ti servirà nei prossimi passi, ma non va persa.</li><li>Scegli una regione europea, la più vicina a te.</li><li>Clicca «Create new project» e aspetta qualche minuto, finché il progetto è pronto.</li><li>In alto nella pagina del progetto clicca il pulsante «Connect»: mostra l’indirizzo del progetto (Project URL) e la chiave pubblica.</li><li>Se non trovi la chiave, apri «Project Settings» e poi la voce «API Keys».</li><li>Copia l’indirizzo e la chiave «publishable» e incollali in un file di appunti. Li userai al passo 3.</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Un indirizzo che somiglia a <code>https://IDPROGETTO.supabase.co</code>.</li><li>Una chiave pubblica che inizia con <code>sb_publishable_</code>. In progetti più vecchi può chiamarsi «anon» e iniziare con <code>eyJ</code>: va bene lo stesso.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>La chiave inizia con <code>sb_secret_</code> o si chiama «service_role».</b> È quella sbagliata. Cerca quella «publishable» (o «anon»).</li><li><b>Il progetto non finisce di caricare.</b> Aspetta ancora qualche minuto e ricarica la pagina. Se dopo 10 minuti è ancora fermo, crea un nuovo progetto.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="2"> <span>Passo 2 fatto</span></label>
+</section>
+<section class="step" id="p3" data-step="3">
+<header class="step-h"><span class="num">3</span><div><h3>Apri il generatore e scarica lo zip</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Ottenere i file del vostro sito, già con nomi, data, email e numero dentro.</p>
+
+<ol class="acts"><li>Clicca qui per aprire il generatore in una nuova finestra: <a class="btnlink" href="generatore/index.html" target="_blank" rel="noopener">Apri il generatore ↗</a> Tieni questa guida aperta accanto. I dati che scrivi restano nel tuo browser: il generatore non li invia a nessuno.</li><li>Per un buon funzionamento usa Chrome, Edge, Safari o Firefox aggiornati.</li><li>In «Nome di lei» scrivi il nome della tua fidanzata.</li><li>In «Nome di lui» scrivi il nome di lui.</li><li>In «Data del vostro anniversario / da quando state insieme» scegli la data.</li><li>In «Indirizzo del progetto Supabase» incolla il Project URL del passo 2.</li><li>In «Chiave pubblica Supabase» incolla la chiave «publishable» del passo 2.</li><li>In «Il tuo numero WhatsApp» scrivi il numero con il prefisso, ad esempio <code>+39 333 123 4567</code>.</li><li>In «La tua email» scrivi la tua email.</li><li>In «I vostri «Motivi»» scrivi una frase per riga. Puoi lasciarlo vuoto: il generatore mette tre frasi di esempio.</li><li>Clicca «Genera lo zip».</li><li>Il browser scarica <code>il-nostro-sito.zip</code>. Decomprimilo.</li></ol>
+<p class="new"><b>Cosa contiene lo zip:</b></p><div class="code"><div class="code-h"><span>Contenuto di il-nostro-sito.zip</span><button type="button" class="copy">Copia</button></div><pre>il-nostro-sito/
+  sito/                         &lt;- da caricare su GitHub (passo 6)
+    index.html                  (il sito di lei)
+    viewer/                     (la pagina di lui, installabile come app)
+  supabase/
+    01-database.sql             &lt;- da eseguire in Supabase (passo 4)
+    02-trigger.sql              &lt;- da eseguire in Supabase (passo 4)
+    functions/send-push/index.ts &lt;- da incollare in Supabase (passo 5)
+  SEGRETI-NON-CARICARE.txt      &lt;- chiavi segrete: NON condividerlo
+  LEGGIMI.md                    (riassunto dei passi)</pre></div><div class="warn"><b>Il file <code>SEGRETI-NON-CARICARE.txt</code> è privato.</b> Non metterlo su GitHub e non mandarlo a nessuno.</div>
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Sotto il pulsante compare il messaggio «Fatto: apri LEGGIMI.md nello zip.»</li><li>Nello zip c’è una cartella <code>il-nostro-sito</code> con dentro i file elencati qui sotto.</li><li>Tutti i file sono <b>già personalizzati</b>: non devi modificare niente a mano.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>Compare una scritta rossa.</b> Il generatore ti dice cosa manca: nomi non validi, data, indirizzo Supabase (deve finire con <code>.supabase.co</code>), chiave, numero WhatsApp (deve iniziare con <code>+</code> o <code>00</code>) o email. Correggi e riprova.</li><li><b>Non scarica niente.</b> Prova con un altro browser e controlla che i download non siano bloccati. Poi clicca di nuovo «Genera lo zip».</li><li><b>La pagina sembra senza stile.</b> Succede se non c’è internet: il font non si carica. Il generatore funziona lo stesso.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="3"> <span>Passo 3 fatto</span></label>
+</section>
+<section class="step" id="p4" data-step="4">
+<header class="step-h"><span class="num">4</span><div><h3>Prepara Supabase: utente, accessi, foto, database</h3><span class="time">⏱ circa 15 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Far sì che Supabase sappia chi può entrare e dove salvare foto e lettere.</p>
+<p class="new"><b>Parole nuove:</b> un <i>bucket</i> è una cartella privata per le foto. Un <i>file SQL</i> è un elenco di istruzioni per creare le tabelle del database: lo incolli e premi «Run», senza capirlo. Un <i>webhook</i> è un campanello: quando succede qualcosa (una foto, una lettera, il tasto aiuto) avvisa la funzione che manda la notifica.</p>
+<ol class="acts"><li>Nel menu a sinistra di Supabase apri «Authentication» e poi «Users».</li><li>Clicca «Add user» e scegli «Create new user».</li><li>Scrivi l’email di lui e una password. Se vedi una casella «Auto Confirm User», spuntala. [da verificare]</li><li>Clicca il pulsante per creare l’utente. Quell’email e quella password serviranno a lui per entrare nella sua pagina.</li><li>Sempre in «Authentication» apri «Sign In / Providers».</li><li>Cerca «Allow anonymous sign-ins», attivalo e salva. Serve a lei: entra senza password, con un accesso invisibile.</li><li>Nel menu a sinistra apri «Storage» e clicca «New bucket».</li><li>Come nome scrivi esattamente <code>photos</code>, tutto minuscolo.</li><li>Lascia <b>spenta</b> l’opzione «Public bucket»: il bucket deve restare privato.</li><li>Clicca «Create».</li><li>Apri «Integrations» e cerca la voce «Database Webhooks» (in passato era in «Database»).</li><li>Se vedi un pulsante per abilitarli, cliccalo («Enable webhooks» o simile). [da verificare] Non serve creare nessun webhook a mano.</li><li>Apri «SQL Editor» e clicca «New query».</li><li>Sul computer apri <code>supabase/01-database.sql</code> con il Blocco note (Windows) o TextEdit (Mac), seleziona tutto e copia.</li><li>Incolla nel SQL Editor e clicca «Run».</li><li>Apri una nuova query, incolla il contenuto di <code>supabase/02-trigger.sql</code> e clicca «Run».</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Dopo ogni «Run» compare un messaggio di successo, ad esempio «Success. No rows returned».</li><li>In «Authentication → Users» vedi l’email di lui.</li><li>In «Storage» vedi il bucket <code>photos</code> con l’icona del lucchetto (privato).</li><li>In «Table Editor» vedi le tabelle <code>pairing</code>, <code>help_events</code>, <code>photos</code>, <code>letters</code>, <code>push_subscriptions</code>.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>Errore «schema supabase_functions does not exist» eseguendo 02-trigger.sql.</b> I Database Webhooks non sono attivi. Torna a «Integrations → Database Webhooks», attivali e riesegui solo 02-trigger.sql.</li><li><b>Altro errore in 01-database.sql.</b> Leggi il messaggio in rosso: dice la riga. Lo script si può rieseguire senza danni. Se non capisci l’errore, copialo e chiedi aiuto a una persona di fiducia.</li><li><b>Il bucket non si chiama <code>photos</code>.</b> Eliminalo e ricrealo con il nome esatto, oppure crea un nuovo bucket <code>photos</code> e riesegui 01-database.sql.</li><li><b>Non trovi un pulsante.</b> Le schermate di Supabase cambiano spesso. Usa la barra di ricerca del menu e cerca la parola tra «virgolette» scritta qui sopra.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="4"> <span>Passo 4 fatto</span></label>
+</section>
+<section class="step" id="p5" data-step="5">
+<header class="step-h"><span class="num">5</span><div><h3>Attiva le notifiche (Edge Function send-push)</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Far arrivare la notifica sul telefono di lui quando lei usa il tasto aiuto, aggiunge una foto o scrive una lettera.</p>
+
+<ol class="acts"><li>Apri <code>SEGRETI-NON-CARICARE.txt</code> con il Blocco note o TextEdit.</li><li>In Supabase apri «Edge Functions» e poi «Secrets» (la pagina dei segreti delle funzioni).</li><li>Aggiungi quattro segreti, uno per riga del file. Come nome usa quelli qui sotto, come valore quello scritto nel file. Se la pagina lo permette puoi incollare le quattro righe insieme. [da verificare]</li><li>Salva.</li><li>Torna a «Edge Functions» e clicca «Deploy a new function», poi scegli «Via Editor».</li><li>Come nome scrivi esattamente <code>send-push</code>.</li><li>Cancella il testo di esempio e incolla tutto il contenuto di <code>supabase/functions/send-push/index.ts</code>.</li><li>Clicca «Deploy function» e aspetta che finisca.</li><li>Apri la pagina della funzione e cerca la scheda «Details». Trova l’opzione «Verify JWT» (in alcune versioni «Enforce JWT Verification») e <b>spegnila</b>. [da verificare]</li><li>Salva la modifica, se il pulsante c’è.</li></ol>
+<div class="code"><div class="code-h"><span>Nomi dei quattro segreti (i valori sono in SEGRETI-NON-CARICARE.txt)</span><button type="button" class="copy">Copia</button></div><pre>VAPID_PUBLIC_KEY
+VAPID_PRIVATE_KEY
+VAPID_SUBJECT
+WEBHOOK_SECRET</pre></div><p class="new"><b>Parole nuove:</b> una <i>Edge Function</i> è un piccolo programma che gira su Supabase: riceve il campanello e manda la notifica. I <i>Secrets</i> sono le sue password private.</p>
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Nell’elenco delle funzioni compare <code>send-push</code> con stato attivo.</li><li>Nella pagina dei Secrets vedi i quattro nomi (i valori restano nascosti).</li><li>L’opzione «Verify JWT» risulta spenta.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>Le notifiche non arrivano nemmeno dopo la prova finale.</b> Quasi sempre «Verify JWT» è ancora acceso. Spegnilo e riprova.</li><li><b>Vuoi capire cosa succede.</b> Nella pagina della funzione apri «Logs»: ogni evento scrive una riga con l’esito (per esempio «unauthorized» o «rate_limited»).</li><li><b>Il nome della funzione è sbagliato.</b> Deve essere <code>send-push</code>: il file 02-trigger.sql la chiama con questo nome. Rifai il deploy con il nome giusto.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="5"> <span>Passo 5 fatto</span></label>
+</section>
+<section class="step" id="p6" data-step="6">
+<header class="step-h"><span class="num">6</span><div><h3>Pubblica il sito su GitHub</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Mettere online il sito di lei e la pagina di lui, senza usare Git né il terminale.</p>
+<p class="new"><b>Parola nuova:</b> un <i>repository</i> è una cartella online su GitHub. <i>Commit</i> vuol dire «salva questa modifica».</p>
+<ol class="acts"><li>Su GitHub clicca il «+» in alto a destra e poi «New repository».</li><li>Come nome scrivi <code>NOMEUTENTE.github.io</code>, con il tuo nome utente <b>in minuscolo</b>.</li><li>Lascia la visibilità «Public»: con l’account gratuito GitHub Pages la richiede.</li><li>Attiva «Add README» così il ramo <code>main</code> esiste subito.</li><li>Clicca «Create repository».</li><li>Nella pagina del repository clicca «Add file» e poi «Upload files».</li><li>Apri la cartella <code>sito</code> sul computer. Seleziona <b>quello che c’è dentro</b>: il file <code>index.html</code> e la cartella <code>viewer</code>.</li><li>Trascina tutto nella pagina di GitHub e aspetta il caricamento.</li><li>Lascia selezionata l’opzione per salvare direttamente sul ramo <code>main</code> e clicca «Commit changes».</li><li>Apri la scheda «Settings» del repository e nel menu a sinistra clicca «Pages».</li><li>Sotto «Build and deployment», in «Source» scegli «Deploy from a branch».</li><li>In «Branch» scegli <code>main</code>, cartella «/ (root)», e clicca «Save».</li><li>Aspetta fino a 10 minuti, poi apri <code>https://NOMEUTENTE.github.io</code> con il tuo nome utente.</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Il sito di lei si apre: compare la prima schermata con il contatore «Il nostro tempo» e i vostri nomi.</li><li>Aprendo <code>https://NOMEUTENTE.github.io/viewer/</code> compare la pagina di accesso di lui.</li><li>Nell’elenco dei file del repository ci sono <code>index.html</code> e <code>viewer</code> (non una cartella <code>sito</code>).</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>Pagina «404 – There isn’t a GitHub Pages site here».</b> Controlla tre cose: il nome del repository è proprio <code>NOMEUTENTE.github.io</code>, il repository è «Public», e in Settings → Pages hai scelto il ramo <code>main</code>. Poi aspetta qualche minuto.</li><li><b>Il sito si apre solo con <code>/sito/</code> alla fine.</b> Hai caricato la cartella <code>sito</code> invece del suo contenuto. Carica di nuovo <code>index.html</code> e <code>viewer</code> direttamente nella radice.</li><li><b>GitHub rifiuta un file.</b> Carica solo il contenuto della cartella <code>sito</code>. Non caricare mai <code>SEGRETI-NON-CARICARE.txt</code> né la cartella <code>supabase</code>.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="6"> <span>Passo 6 fatto</span></label>
+</section>
+<section class="step" id="p7" data-step="7">
+<header class="step-h"><span class="num">7</span><div><h3>Sul telefono di lui: installa la pagina e attiva le notifiche</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Avere la pagina di lui come un’app, con le notifiche attive, e creare il codice di abbinamento.</p>
+
+<ol class="acts"><li>Sul telefono di lui apri <code>https://NOMEUTENTE.github.io/viewer/</code> (con il tuo nome utente). Su iPhone usa Safari.</li><li>Entra con l’email e la password create al passo 4.</li><li>Su iPhone tocca «Condividi» e poi «Aggiungi alla schermata Home». Serve iOS 16.4 o successivo.</li><li>Su Android tocca il menu del browser e cerca «Aggiungi a schermata Home» o «Installa app». [da verificare]</li><li>Chiudi il browser e apri la pagina dall’icona sulla schermata Home. Su iPhone le notifiche funzionano solo da lì.</li><li>Tocca l’icona dell’ingranaggio (Impostazioni).</li><li>Tocca «Attiva le notifiche» e consenti le notifiche quando il telefono lo chiede.</li><li>Tocca «Genera codice di abbinamento».</li><li>Scrivi il codice e dallo a lei: vale una sola volta e la scadenza è scritta sotto il codice.</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Dopo l’accesso vedi le schede della pagina di lui (foto, lettere, tempo, aiuto).</li><li>In Impostazioni la scritta dice «Notifiche attive su questo telefono.»</li><li>Compare un codice grande, con l’orario di scadenza.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>«Email o password non corrette.»</b> Controlla le maiuscole e usa l’utente creato al passo 4. Su Supabase puoi verificare che l’utente esista in «Authentication → Users».</li><li><b>Su iPhone compare la frase sulle notifiche che funzionano solo con iOS 16.4.</b> Aggiungi la pagina alla schermata Home e aprila da lì. Se l’iPhone è più vecchio di iOS 16.4, le notifiche non sono possibili.</li><li><b>«Permesso non concesso».</b> Hai rifiutato le notifiche. Riattivale dalle impostazioni del telefono per questa app e tocca di nuovo «Attiva le notifiche».</li><li><b>«Non sono riuscito a creare il codice».</b> Quasi sempre il file 01-database.sql non è stato eseguito. Torna al passo 4.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="7"> <span>Passo 7 fatto</span></label>
+</section>
+<section class="step" id="p8" data-step="8">
+<header class="step-h"><span class="num">8</span><div><h3>Sul telefono di lei: collega il sito</h3><span class="time">⏱ circa 3 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Far parlare i due telefoni: da ora foto, lettere e tasto aiuto arrivano a lui.</p>
+
+<ol class="acts"><li>Sul telefono di lei apri <code>https://NOMEUTENTE.github.io</code> con il tuo nome utente.</li><li>Tocca l’icona dell’ingranaggio (Impostazioni).</li><li>Tocca «Condividi con» seguito dal nome di lui.</li><li>Scrivi il codice che ti ha dato lui.</li><li>Tocca «Attiva».</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Compare un messaggio di conferma con il cuore nero. Riaprendo Impostazioni il pulsante dice «Condivisione con» e il nome di lui.</li><li>Nelle Impostazioni di lei c’è anche «Esporta backup»: serve per salvare una copia di foto e lettere.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>«Codice non valido o scaduto.»</b> Controlla le lettere. Se è passato del tempo, lui può creare un nuovo codice: il vecchio smette di valere.</li><li><b>«Troppi tentativi. Riprova più tardi.»</b> Aspetta un’ora, poi riprova con un codice corretto.</li><li><b>«Non riesco a collegarmi.»</b> Controlla la connessione. Se c’è, verifica al passo 4 che «Allow anonymous sign-ins» sia attivo.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="8"> <span>Passo 8 fatto</span></label>
+</section>
+<section class="step" id="p9" data-step="9">
+<header class="step-h"><span class="num">9</span><div><h3>Prova finale</h3><span class="time">⏱ circa 10 minuti</span></div></header>
+<p class="goal"><b>Obiettivo:</b> Controllare che tutto funzioni, con una prova vera.</p>
+
+<ol class="acts"><li>Sul telefono di lei, nella scheda delle foto, tocca «＋ Aggiungi una foto», scegli una foto e tocca «Salva».</li><li>Sul telefono di lei tocca «✎ Scrivi una lettera», scrivi due righe e tocca «Salva».</li><li>Sul telefono di lui controlla che arrivino le due notifiche e che foto e lettera compaiano nelle schede.</li><li>Sul telefono di lui tocca «＋ Aggiungi una foto» o «✎ Scrivi una lettera» e salva. Dopo un attimo compare anche da lei.</li><li>Sul telefono di lei tocca «Ho bisogno di aiuto» e vai avanti con l’esercizio.</li><li>Sul telefono di lui controlla la notifica e apri la scheda «aiuto»: compare l’evento.</li><li>Sul telefono di lei tocca «Sto meglio»: lui lo vede nella scheda «aiuto», senza suono.</li></ol>
+
+<div class="box see"><h4>Cosa dovresti vedere</h4><ul><li>Le notifiche arrivano entro pochi secondi quando il telefono di lui ha internet.</li><li>Una foto o una lettera appare sull’altro telefono anche senza ricaricare la pagina (o dopo aver riaperto l’app).</li><li>Al massimo una notifica per tipo ogni minuto: è voluto, per evitare ripetizioni.</li></ul></div>
+<details class="box fail"><summary>Se non funziona</summary><ul><li><b>La foto di lei non compare da lui.</b> Controlla che il bucket si chiami <code>photos</code>, che 01-database.sql sia stato eseguito (passo 4) e che lei abbia attivato la condivisione.</li><li><b>La notifica non arriva.</b> Controlla i «Logs» della funzione <code>send-push</code> (passo 5) e che «Verify JWT» sia spento.</li><li><b>Lui vede «abbinamento non trovato» aggiungendo una foto.</b> Lui può aggiungere solo dopo che lei ha condiviso almeno una foto, una lettera o un aiuto. Falla fare a lei una volta.</li><li><b>Vuoi ricominciare da capo.</b> Lei può usare «Disattiva e cancella i dati condivisi» nelle Impostazioni e poi lui crea un nuovo codice.</li></ul></details>
+<label class="done"><input type="checkbox" data-done="9"> <span>Passo 9 fatto</span></label>
+</section>
+
+<h2 id="aiuto">Il tasto aiuto: cosa è e cosa no</h2>
+<section class="card sec">
+ <p>È un <b>sostegno emotivo tra partner</b>. Aiuta lei a respirare con calma e le permette di scriverti subito. Avvisa te con una notifica.</p>
+ <p><b>Non è un dispositivo medico</b> e non sostituisce un professionista. Non vede la posizione di lei e non chiama nessuno da solo.</p>
+ <p>Nel sito c’è già questa frase, che invita a chiedere aiuto vero:</p>
+ <div class="quote">Se l’ansia è molto forte o frequente, parlarne con un medico o uno psicologo è un gesto di cura verso te stessa.</div>
+ <p>Se c’è un pericolo immediato, chiama il numero di emergenza del tuo Paese (in Italia e in Europa: 112).</p>
+</section>
+
+<h2 id="sicurezza">Sicurezza e privacy</h2>
+<section class="card sec">
+ <h4>Cosa non condividere mai</h4>
+ <ul>
+  <li><code>SEGRETI-NON-CARICARE.txt</code>: contiene le chiavi che permettono di mandare notifiche al posto vostro. Non va su GitHub e non va a nessuno.</li>
+  <li>La chiave segreta di Supabase («secret» o «service_role»): apre tutto il database.</li>
+  <li>La password di lui e la password del database scelta al passo 2.</li>
+ </ul>
+ <h4 style="margin-top:14px">Perché il repository GitHub è pubblico</h4>
+ <p>Con l’account gratuito GitHub Pages funziona solo con repository pubblici. Chiunque conosca l’indirizzo può aprire il sito e leggere il suo codice.</p>
+ <p>Per questo nel codice non ci sono dati sensibili. Il sito di lei non ha una password: chi conosce l’indirizzo lo apre. Le <b>foto e le lettere</b> non sono nel codice: stanno nel database privato di Supabase e le vedono solo voi due.</p>
+ <p>Nel codice pubblico ci sono però alcune cose che ti riguardano: i nomi, la data dell’anniversario, i «Motivi», il numero WhatsApp e la chiave pubblica di Supabase. Se non vuoi che tutti li vedano, non dare in giro l’indirizzo del sito.</p>
+ <h4 style="margin-top:14px">Come cambiare la password di lui</h4>
+ <p>In Supabase apri «Authentication → Users», seleziona l’utente di lui e cerca l’azione per reimpostare la password. [da verificare] Non eliminare l’utente: potresti perdere i dati collegati all’abbinamento.</p>
+</section>
+
+<h2 id="testo">Personalizzare il testo</h2>
+<section class="card sec">
+ <p>Il sito usa frasi al <b>femminile per lei</b> e al <b>maschile per lui</b>. Se la vostra coppia è diversa, cambia solo le parole. Il codice resta uguale.</p>
+ <div class="tw"><table>
+  <thead><tr><th>File</th><th>Frasi da controllare</th></tr></thead>
+  <tbody>
+   <tr><td><code>sito/index.html</code></td><td>«Brava, ce l’hai fatta.», «Sono fiero di te.», «Non sei sola.», «…verso te stessa.»</td></tr>
+   <tr><td><code>sito/viewer/index.html</code></td><td>Il titolo «Vicino a lei» e i testi che parlano di «lei».</td></tr>
+   <tr><td><code>sito/viewer/manifest.webmanifest</code></td><td>Nome dell’app «Vicino a lei» e descrizione.</td></tr>
+   <tr><td><code>supabase/functions/send-push/index.ts</code></td><td>Le notifiche, ad esempio «Scrivile adesso.»</td></tr>
+  </tbody></table></div>
+ <p style="margin-top:12px">Come fare: apri il file con il Blocco note o TextEdit, cerca la frase e sostituisci le parole. Poi ricarica il file su GitHub («Add file» → «Upload files») con lo stesso nome. Per <code>send-push</code> incolla il nuovo testo nell’editor della funzione in Supabase e clicca «Deploy function» (e controlla che «Verify JWT» sia ancora spento).</p>
+ <p class="tiny">Meglio sostituire poche parole alla volta, senza toccare i simboli intorno.</p>
+</section>
+
+<h2 id="problemi">Problemi comuni</h2>
+<section class="sec"><details class="prob"><summary>Pagina GitHub «404»</summary><p><b>Causa.</b> Il repository non si chiama esattamente <code>NOMEUTENTE.github.io</code>, è privato, oppure Pages non è attivo.</p><p><b>Soluzione.</b> Controlla il nome (minuscolo), imposta «Public» in Settings, poi Settings → Pages → «Deploy from a branch» → <code>main</code> → «/ (root)». Aspetta fino a 10 minuti.</p></details>
+<details class="prob"><summary>Il sito si apre solo con <code>/sito/</code> nell’indirizzo</summary><p><b>Causa.</b> Hai caricato la cartella <code>sito</code> invece del suo contenuto.</p><p><b>Soluzione.</b> Nel repository carica <code>index.html</code> e la cartella <code>viewer</code> direttamente nella radice ed elimina la cartella <code>sito</code>.</p></details>
+<details class="prob"><summary>Accesso rifiutato (lui): «Email o password non corrette»</summary><p><b>Causa.</b> L’utente non esiste, c’è un errore di battitura, o l’utente non è confermato.</p><p><b>Soluzione.</b> In Supabase apri «Authentication → Users» e controlla l’email. Se serve, cerca le azioni dell’utente per reimpostare la password. [da verificare] Non eliminare l’utente: i dati collegati andrebbero persi.</p></details>
+<details class="prob"><summary>La pagina di lui dice «App non ancora configurata»</summary><p><b>Causa.</b> Indirizzo o chiave Supabase non validi, oppure il browser non riesce a caricare la libreria di Supabase.</p><p><b>Soluzione.</b> Controlla la connessione. Se persiste, rigenera lo zip con il generatore, controllando indirizzo e chiave, e ricarica i file.</p></details>
+<details class="prob"><summary>Le foto non si caricano</summary><p><b>Causa.</b> Il bucket non si chiama <code>photos</code>, non esiste, o 01-database.sql non è stato eseguito. Può anche mancare l’abbinamento.</p><p><b>Soluzione.</b> Controlla in Storage il bucket <code>photos</code> (privato). Riesegui 01-database.sql. Verifica che lei abbia attivato «Condividi».</p></details>
+<details class="prob"><summary>Lui vede «abbinamento non trovato» aggiungendo foto o lettere</summary><p><b>Causa.</b> La pagina di lui scopre l’abbinamento da foto, lettere o aiuti già presenti.</p><p><b>Soluzione.</b> Fai condividere a lei almeno una foto, una lettera o un aiuto. Poi riprova.</p></details>
+<details class="prob"><summary>Le notifiche non arrivano su iPhone</summary><p><b>Causa.</b> L’app non è sulla schermata Home, iOS è più vecchio del 16.4, o le notifiche sono bloccate.</p><p><b>Soluzione.</b> Aggiungi la pagina alla schermata Home, aprila da lì, attiva le notifiche. Controlla in Impostazioni di iPhone che siano consentite per l’app.</p></details>
+<details class="prob"><summary>Le notifiche non arrivano su nessun telefono</summary><p><b>Causa.</b> Mancano i Secrets, i Database Webhooks non sono attivi, 02-trigger.sql non è stato eseguito, o «Verify JWT» è acceso.</p><p><b>Soluzione.</b> Rivedi il passo 4 e il passo 5. Nella funzione <code>send-push</code> apri «Logs» e leggi l’esito.</p></details>
+<details class="prob"><summary>Una notifica non arriva anche se tutto è a posto</summary><p><b>Causa.</b> Eventi più vecchi di 10 minuti, o già inviati nell’ultimo minuto, vengono saltati di proposito.</p><p><b>Soluzione.</b> Aspetta un minuto e riprova. È un comportamento voluto.</p></details>
+<details class="prob"><summary>«Codice non valido o scaduto»</summary><p><b>Causa.</b> Codice scritto male, già usato, scaduto, o sostituito da un codice più nuovo.</p><p><b>Soluzione.</b> Lui genera un nuovo codice da Impostazioni → «Genera codice di abbinamento» e lei lo inserisce subito.</p></details>
+<details class="prob"><summary>«Troppi tentativi»</summary><p><b>Causa.</b> Troppi codici sbagliati di seguito.</p><p><b>Soluzione.</b> Aspetta un’ora e riprova con un codice corretto.</p></details>
+<details class="prob"><summary>«Non riesco a collegarmi» dal telefono di lei</summary><p><b>Causa.</b> Manca la connessione, oppure «Allow anonymous sign-ins» non è attivo.</p><p><b>Soluzione.</b> Controlla internet. Poi in Supabase: Authentication → Sign In / Providers → attiva «Allow anonymous sign-ins».</p></details>
+<details class="prob"><summary>Errore eseguendo il file SQL</summary><p><b>Causa.</b> Webhooks non attivi (per 02-trigger.sql), oppure un errore di copia.</p><p><b>Soluzione.</b> Attiva i Webhooks e riesegui 02-trigger.sql. Per 01-database.sql ricopia tutto il file dall’inizio alla fine e riesegui: si può ripetere senza danni.</p></details>
+<details class="prob"><summary>Lei ha cambiato telefono o cancellato i dati del browser</summary><p><b>Causa.</b> Foto e lettere di lei vivono sul suo telefono. L’accesso invisibile viene perso.</p><p><b>Soluzione.</b> Prima di cambiare telefono usa «Esporta backup». Poi lui crea un nuovo codice e lei lo inserisce di nuovo.</p></details>
+<details class="prob"><summary>Dopo tanto tempo il sito non salva più</summary><p><b>Causa.</b> Il progetto gratuito di Supabase potrebbe essere in pausa per inattività. [da verificare]</p><p><b>Soluzione.</b> Apri Supabase, entra nel progetto e cerca il pulsante per riattivarlo.</p></details>
+<details class="prob"><summary>Il generatore non scarica lo zip</summary><p><b>Causa.</b> Download bloccati o browser molto vecchio.</p><p><b>Soluzione.</b> Prova con un altro browser aggiornato e consenti i download.</p></details></section>
+
+<footer>Fatta con cura, per voi due 🖤</footer>
+</main>
+<script>
+(function(){
+ var N=9;
+ var checks=document.querySelectorAll("[data-done]");
+ var fill=document.getElementById("fill"),track=document.getElementById("track");
+ var pt=document.getElementById("ptext"),pp=document.getElementById("ppct");
+ function update(){
+  var n=0;
+  checks.forEach(function(c){
+   var s=document.getElementById("p"+c.dataset.done),d=document.querySelector('[data-dot="'+c.dataset.done+'"]');
+   s.classList.toggle("finished",c.checked);
+   d.classList.toggle("on",c.checked);
+   if(c.checked)n++;
+  });
+  var pct=Math.round(n/N*100);
+  fill.style.width=pct+"%";pp.textContent=pct+"%";
+  pt.textContent=n+" di "+N+" passi fatti";
+  track.setAttribute("aria-valuenow",n);
+ }
+ checks.forEach(function(c){c.addEventListener("change",update)});
+ document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var t=b.closest(".code").querySelector("pre").textContent;
+  function ok(){b.textContent="Copiato";b.classList.add("ok");setTimeout(function(){b.textContent="Copia";b.classList.remove("ok")},1800)}
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){b.textContent="Seleziona a mano"}a.remove()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+ });
+ update();
+})();
+</script>
+</body>
+</html>
